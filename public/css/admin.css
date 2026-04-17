@@ -1,0 +1,212 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    height: 100vh;
+}
+
+.menu-btn {
+    position: fixed; /* để nút cố định theo màn hình */
+    right: 20px; /* đẩy sang bên phải 20px */
+    z-index: 1000; /* đảm bảo nó nằm trên các thành phần khác */
+    background: none;
+    border: none;
+    padding: 10px 15px;
+    font-size: 24px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.sidebar {
+    width: 200px;
+    background: #eee;
+    position: absolute;
+    top: 50px;
+    right: 0;
+    padding: 10px;
+    border-right: 1px solid #ccc;
+}
+
+.sidebar.hidden {
+    transform: translateX(-100%);
+}
+
+.sidebar button, .sidebar form button {
+    border: none;
+    text-align: left;
+    padding: 15px 5px;
+    font-size: 15px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.sidebar button:hover, .sidebar form button:hover {
+    background-color: #575757;
+}
+
+.content {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.hidden {
+    display: none;
+}
+
+#dashboard {
+    margin-top: 20px;
+}
+
+.stats-container {
+    display: flex;
+    gap: 20px; /* Khoảng cách giữa các mục */
+    justify-content: space-between;
+    flex-wrap: wrap; /* Để nếu màn hình nhỏ thì các mục sẽ xuống hàng */
+}
+
+.stat-item {
+    background-color: #3498db;
+    color: white;
+    border-radius: 10px;
+    padding: 20px;
+    width: 22%; /* Đặt chiều rộng các mục */
+    text-align: center;
+    box-sizing: border-box;
+    transition: background-color 0.3s ease;
+    cursor: pointer; /* Thêm con trỏ chuột khi hover */
+    border: none; /* Xóa border mặc định của button */
+    flex: 1;
+}
+
+.stat-item:hover {
+    background-color: #2980b9;
+}
+
+.stat-item p {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.stat-item strong {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+thead {
+    background-color: #f5f5f5;
+}
+
+thead th {
+    padding: 12px 15px;
+    text-align: left;
+    font-weight: bold;
+    color: #333;
+    border-bottom: 2px solid #ddd;
+}
+
+tbody td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+    vertical-align: middle;
+}
+
+tbody tr:hover {
+    background-color: #f9f9f9;
+}
+
+button {
+    padding: 8px 14px;
+    margin: 4px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button[type="submit"], .content a {
+    background-color: #dc7234;
+    color: white;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 14px;
+}
+
+button[type="submit"]:hover, .content a:hover {
+    background-color: #2779bd;
+}
+
+button.danger, .content .danger {
+    background-color: #e3342f;
+}
+
+button.danger:hover, .content .danger:hover {
+    background-color: #cc1f1a;
+}
+
+img {
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #ddd;
+}
+
+form {
+    display: inline-block;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background-color: white;
+    width: 70%;
+    max-width: 800px;
+    padding: 20px;
+    border-radius: 10px;
+    overflow-y: auto; /* Thêm cuộn dọc nếu cần */
+    max-height: 80vh; /* Giới hạn chiều cao tối đa của modal */
+}
+
+/* Nút đóng */
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 20px;
+    color: #888;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* Khi modal được hiển thị */
+.modal.show {
+    display: flex;
+}
+
+.close-btn:hover {
+    color: black;
+}
+.modal-text {
+    margin-top: 20px;
+}
